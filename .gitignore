@@ -8,3 +8,6 @@ docs/gelistirici-kilavuzu*
 
 # kontrol.sql çıktısı
 kontrol_sonuc.txt
+
+# Yüklenen MP3 dosyaları (elle kopyalanır)
+Melodi/wwwroot/muzikler/*.mp3

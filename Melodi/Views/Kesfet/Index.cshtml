@@ -1,6 +1,7 @@
 @model List<Sarki>
 @{
     ViewData["Baslik"] = "Keşfet";
+    var girisYapildi = User.Identity!.IsAuthenticated;
 }
 
 <h1>Keşfet</h1>
@@ -25,6 +26,10 @@
                     <th scope="col" class="genis-ekran">Tür</th>
                     <th scope="col" class="sayi genis-ekran">Dinlenme</th>
                     <th scope="col" class="sayi">Süre</th>
+                    @if (girisYapildi)
+                    {
+                        <th scope="col" class="islem">İşlem</th>
+                    }
                 </tr>
             </thead>
             <tbody>
@@ -39,6 +44,13 @@
                         <td class="genis-ekran">@(sarki.TurAdi ?? "–")</td>
                         <td class="sayi genis-ekran">@sarki.DinlenmeSayisi.ToString("N0")</td>
                         <td class="sayi">@sarki.SureMetni</td>
+                        @if (girisYapildi)
+                        {
+                            <td class="islem">
+                                <a class="dugme dugme-ikincil" asp-controller="Kitaplik" asp-action="ListeSec"
+                                   asp-route-id="@sarki.SarkiID" aria-label="@sarki.SarkiAdi: listeye ekle">Listeye ekle</a>
+                            </td>
+                        }
                     </tr>
                 }
             </tbody>

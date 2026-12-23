@@ -16,6 +16,9 @@ var baglanti = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnec
 builder.Services.AddSingleton(NpgsqlDataSource.Create(baglanti));
 builder.Services.AddScoped<SarkiDeposu>();
 builder.Services.AddScoped<KullaniciDeposu>();
+builder.Services.AddScoped<TurDeposu>();
+builder.Services.AddScoped<ListeDeposu>();
+builder.Services.AddSingleton<MuzikDosyalari>();
 
 // Çerezle giriş
 builder.Services.AddScoped<OturumKontrolu>();

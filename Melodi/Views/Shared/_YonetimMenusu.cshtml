@@ -1,0 +1,8 @@
+@{
+    var bolum = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<nav class="alt-menu" aria-label="Yönetim menüsü">
+    <a asp-controller="Sarki" asp-action="Index" aria-current="@(bolum == "Sarki" ? "page" : null)">Şarkılar</a>
+    <a asp-controller="Tur" asp-action="Index" aria-current="@(bolum == "Tur" ? "page" : null)">Türler</a>
+    <a asp-controller="Yonetim" asp-action="Kullanicilar" aria-current="@(bolum == "Yonetim" ? "page" : null)">Kullanıcılar</a>
+</nav>

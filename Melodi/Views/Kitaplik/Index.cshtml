@@ -1,0 +1,50 @@
+@model List<CalmaListesi>
+@{
+    ViewData["Baslik"] = "Kitaplığım";
+}
+
+<h1>Kitaplığım</h1>
+
+<section aria-labelledby="listeler">
+    <div class="bolum-basi">
+        <h2 id="listeler">Çalma listelerim</h2>
+        <a class="dugme" asp-action="Ekle">Yeni liste</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="bos-durum">Henüz çalma listeniz yok. İlk listenizi “Yeni liste” ile oluşturun.</p>
+    }
+    else
+    {
+        <table class="liste">
+            <thead>
+                <tr>
+                    <th scope="col">Liste</th>
+                    <th scope="col" class="islem">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var liste in Model)
+                {
+                    <tr>
+                        <td>
+                            <a class="satir-adi" asp-action="Liste" asp-route-id="@liste.ListeID">@liste.ListeAdi</a>
+                            <span class="soluk">@liste.SarkiSayisi şarkı</span>
+                        </td>
+                        <td>
+                            <div class="islemler">
+                                <a class="dugme dugme-ikincil" asp-action="Duzenle" asp-route-id="@liste.ListeID"
+                                   aria-label="@liste.ListeAdi: adını değiştir">Adını değiştir</a>
+                                <form asp-action="Sil" asp-route-id="@liste.ListeID" method="post"
+                                      data-onay="“@liste.ListeAdi” listesi silinsin mi? Şarkılar silinmez.">
+                                    <button class="dugme dugme-ikincil" aria-label="@liste.ListeAdi: sil">Sil</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>

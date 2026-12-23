@@ -6,10 +6,7 @@
 <h1>Giriş yap</h1>
 
 <form class="form" asp-action="Giris" asp-route-donus="@ViewData["Donus"]" method="post" novalidate>
-    @if (!ViewData.ModelState.IsValid && ViewData.ModelState[""] != null)
-    {
-        <p class="mesaj mesaj-hata" role="alert">@ViewData.ModelState[""]!.Errors[0].ErrorMessage</p>
-    }
+    <partial name="_FormHatasi" />
     <div class="alan">
         <label asp-for="KullaniciAdi">Kullanıcı adı</label>
         <input asp-for="KullaniciAdi" autocomplete="username" autocapitalize="none">

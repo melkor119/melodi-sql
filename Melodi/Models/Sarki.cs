@@ -7,6 +7,7 @@ public class Sarki
     public string SarkiAdi { get; set; } = "";
     public string SanatciAdi { get; set; } = "";
     public string AlbumAdi { get; set; } = "";
+    public int? TurID { get; set; }
     public string? TurAdi { get; set; }
     public int? Sure { get; set; }              // saniye
     public string DosyaYolu { get; set; } = "";

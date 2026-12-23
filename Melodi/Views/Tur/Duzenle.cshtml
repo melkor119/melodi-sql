@@ -1,0 +1,18 @@
+@model Tur
+@{
+    ViewData["Baslik"] = "Türü düzenle";
+}
+
+<h1>Türü düzenle</h1>
+
+<form class="form" asp-action="Duzenle" method="post" novalidate>
+    <div class="alan">
+        <label asp-for="TurAdi">Tür adı</label>
+        <input asp-for="TurAdi" maxlength="30">
+        <span asp-validation-for="TurAdi"></span>
+    </div>
+    <div class="islemler islemler-sol">
+        <button class="dugme">Kaydet</button>
+        <a class="dugme dugme-ikincil" asp-action="Index" asp-route-id="">Vazgeç</a>
+    </div>
+</form>

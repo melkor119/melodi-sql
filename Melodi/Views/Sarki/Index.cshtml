@@ -1,0 +1,55 @@
+@model List<Sarki>
+@{
+    ViewData["Baslik"] = "Şarkı yönetimi";
+}
+
+<h1>Yönetim</h1>
+<partial name="_YonetimMenusu" />
+
+<section aria-labelledby="sarkilar">
+    <div class="bolum-basi">
+        <h2 id="sarkilar">Şarkılar</h2>
+        <a class="dugme" asp-action="Ekle">Şarkı ekle</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="bos-durum">Henüz şarkı yok.</p>
+    }
+    else
+    {
+        <table class="liste">
+            <thead>
+                <tr>
+                    <th scope="col">Şarkı</th>
+                    <th scope="col" class="genis-ekran">Albüm</th>
+                    <th scope="col" class="genis-ekran">Tür</th>
+                    <th scope="col" class="islem">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sarki in Model)
+                {
+                    <tr>
+                        <td>
+                            <span class="satir-adi">@sarki.SarkiAdi</span>
+                            <span class="soluk">@sarki.SanatciAdi</span>
+                        </td>
+                        <td class="genis-ekran">@sarki.AlbumAdi</td>
+                        <td class="genis-ekran">@(sarki.TurAdi ?? "–")</td>
+                        <td>
+                            <div class="islemler">
+                                <a class="dugme dugme-ikincil" asp-action="Duzenle" asp-route-id="@sarki.SarkiID"
+                                   aria-label="@sarki.SarkiAdi: düzenle">Düzenle</a>
+                                <form asp-action="Sil" asp-route-id="@sarki.SarkiID" method="post"
+                                      data-onay="“@sarki.SarkiAdi” ve MP3 dosyası silinsin mi? Bu işlem geri alınamaz.">
+                                    <button class="dugme dugme-ikincil" aria-label="@sarki.SarkiAdi: sil">Sil</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>

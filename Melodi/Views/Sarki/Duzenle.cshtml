@@ -1,0 +1,15 @@
+@model SarkiFormu
+@{
+    ViewData["Baslik"] = "Şarkıyı düzenle";
+}
+
+<h1>Şarkıyı düzenle</h1>
+<p>Sanatçı veya albüm değişikliği yalnızca bu şarkıyı etkiler.</p>
+
+<form class="form" asp-action="Duzenle" method="post" novalidate>
+    <partial name="_Alanlar" />
+    <div class="islemler islemler-sol">
+        <button class="dugme">Kaydet</button>
+        <a class="dugme dugme-ikincil" asp-action="Index" asp-route-id="">Vazgeç</a>
+    </div>
+</form>

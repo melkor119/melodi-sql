@@ -1,0 +1,28 @@
+@model SarkiFormu
+<partial name="_FormHatasi" />
+<div class="alan">
+    <label asp-for="SarkiAdi">Şarkı adı</label>
+    <input asp-for="SarkiAdi" maxlength="50">
+    <span asp-validation-for="SarkiAdi"></span>
+</div>
+<div class="alan">
+    <label asp-for="SanatciAdi">Sanatçı</label>
+    <input asp-for="SanatciAdi" maxlength="50">
+    <span asp-validation-for="SanatciAdi"></span>
+</div>
+<div class="alan">
+    <label asp-for="AlbumAdi">Albüm</label>
+    <input asp-for="AlbumAdi" maxlength="50">
+    <span asp-validation-for="AlbumAdi"></span>
+</div>
+<div class="alan">
+    <label asp-for="TurID">Tür</label>
+    <select asp-for="TurID">
+        <option value="">Tür seçin</option>
+        @foreach (var tur in (List<Tur>)ViewData["Turler"]!)
+        {
+            <option value="@tur.TurID">@tur.TurAdi</option>
+        }
+    </select>
+    <span asp-validation-for="TurID"></span>
+</div>

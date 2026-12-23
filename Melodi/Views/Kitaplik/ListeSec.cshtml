@@ -1,0 +1,32 @@
+@model List<CalmaListesi>
+@{
+    var sarki = (Sarki)ViewData["Sarki"]!;
+    ViewData["Baslik"] = "Listeye ekle";
+}
+
+<h1>Listeye ekle</h1>
+<p>“@sarki.SarkiAdi” (@sarki.SanatciAdi) hangi listeye eklensin?</p>
+
+@if (Model.Count == 0)
+{
+    <p class="bos-durum">Önce bir <a asp-action="Ekle" asp-route-id="">çalma listesi oluşturun</a>.</p>
+}
+else
+{
+    <form class="form" asp-action="SarkiEkle" asp-route-id="" method="post">
+        <input type="hidden" name="sarkiID" value="@sarki.SarkiID">
+        <div class="alan">
+            <label for="listeID">Çalma listesi</label>
+            <select id="listeID" name="listeID">
+                @foreach (var liste in Model)
+                {
+                    <option value="@liste.ListeID">@liste.ListeAdi (@liste.SarkiSayisi şarkı)</option>
+                }
+            </select>
+        </div>
+        <div class="islemler islemler-sol">
+            <button class="dugme">Listeye ekle</button>
+            <a class="dugme dugme-ikincil" asp-controller="Kesfet" asp-action="Index" asp-route-id="">Vazgeç</a>
+        </div>
+    </form>
+}

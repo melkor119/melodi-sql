@@ -1,0 +1,5 @@
+@* Belirli bir alana ait olmayan form hatası (örneğin prosedürden gelen mesaj) *@
+@if (ViewData.ModelState[""]?.Errors.Count > 0)
+{
+    <p class="mesaj mesaj-hata" role="alert">@ViewData.ModelState[""]!.Errors[0].ErrorMessage</p>
+}

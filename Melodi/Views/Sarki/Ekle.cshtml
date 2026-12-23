@@ -1,0 +1,20 @@
+@model SarkiFormu
+@{
+    ViewData["Baslik"] = "Şarkı ekle";
+}
+
+<h1>Şarkı ekle</h1>
+
+<form class="form" asp-action="Ekle" method="post" enctype="multipart/form-data" novalidate>
+    <partial name="_Alanlar" />
+    <div class="alan">
+        <label asp-for="Dosya">MP3 dosyası</label>
+        <input asp-for="Dosya" accept=".mp3,audio/mpeg">
+        <span class="soluk">En fazla 20 MB. Süre dosyadan okunur.</span>
+        <span asp-validation-for="Dosya"></span>
+    </div>
+    <div class="islemler islemler-sol">
+        <button class="dugme">Şarkıyı ekle</button>
+        <a class="dugme dugme-ikincil" asp-action="Index">Vazgeç</a>
+    </div>
+</form>

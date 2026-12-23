@@ -1,0 +1,45 @@
+@model CalmaListesi
+@{
+    ViewData["Baslik"] = Model.ListeAdi;
+}
+
+<p><a asp-action="Index" asp-route-id="">Kitaplığım</a></p>
+<h1>@Model.ListeAdi</h1>
+
+@if (Model.Sarkilar.Count == 0)
+{
+    <p class="bos-durum">Bu liste boş. <a asp-controller="Kesfet" asp-action="Index" asp-route-id="">Keşfet</a> sayfasından şarkı ekleyebilirsiniz.</p>
+}
+else
+{
+    <table class="liste">
+        <thead>
+            <tr>
+                <th scope="col">Şarkı</th>
+                <th scope="col" class="genis-ekran">Albüm</th>
+                <th scope="col" class="sayi">Süre</th>
+                <th scope="col" class="islem">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sarki in Model.Sarkilar)
+            {
+                <tr>
+                    <td>
+                        <span class="satir-adi">@sarki.SarkiAdi</span>
+                        <span class="soluk">@sarki.SanatciAdi</span>
+                    </td>
+                    <td class="genis-ekran">@sarki.AlbumAdi</td>
+                    <td class="sayi">@sarki.SureMetni</td>
+                    <td>
+                        <form class="islemler" asp-action="SarkiCikar" asp-route-id="" method="post">
+                            <input type="hidden" name="listeID" value="@Model.ListeID">
+                            <input type="hidden" name="sarkiID" value="@sarki.SarkiID">
+                            <button class="dugme dugme-ikincil" aria-label="@sarki.SarkiAdi: listeden çıkar">Çıkar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

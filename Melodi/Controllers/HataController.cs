@@ -21,6 +21,8 @@ public class HataController : Controller
             mesaj = "Gönderilen form geçersiz. Sayfayı yenileyip tekrar deneyin.";
         else if (kod == 403)
             mesaj = "Bu sayfayı yalnızca yöneticiler açabilir.";
+        else if (kod == 413)
+            mesaj = "Gönderilen dosya çok büyük. En fazla 20 MB yükleyebilirsiniz.";
         else if (kod == 404)
             mesaj = "Aradığınız sayfa bulunamadı.";
         else

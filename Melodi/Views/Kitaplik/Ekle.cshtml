@@ -1,0 +1,18 @@
+@model CalmaListesi
+@{
+    ViewData["Baslik"] = "Yeni çalma listesi";
+}
+
+<h1>Yeni çalma listesi</h1>
+
+<form class="form" asp-action="Ekle" method="post" novalidate>
+    <div class="alan">
+        <label asp-for="ListeAdi">Liste adı</label>
+        <input asp-for="ListeAdi" maxlength="50">
+        <span asp-validation-for="ListeAdi"></span>
+    </div>
+    <div class="islemler islemler-sol">
+        <button class="dugme">Listeyi oluştur</button>
+        <a class="dugme dugme-ikincil" asp-action="Index" asp-route-id="">Vazgeç</a>
+    </div>
+</form>

@@ -1,5 +1,6 @@
 @{
     var bolum = ViewContext.RouteData.Values["controller"]?.ToString();
+    var yonetimde = bolum is "Yonetim" or "Sarki" or "Tur";
 }
 <!DOCTYPE html>
 <html lang="tr">
@@ -19,14 +20,19 @@
             <nav aria-label="Ana menü">
                 <a asp-controller="Kesfet" asp-action="Index"
                    aria-current="@(bolum == "Kesfet" ? "page" : null)">Keşfet</a>
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <a asp-controller="Kitaplik" asp-action="Index" asp-route-id=""
+                       aria-current="@(bolum == "Kitaplik" ? "page" : null)">Kitaplığım</a>
+                }
                 @if (User.IsInRole("admin"))
                 {
-                    <a asp-controller="Yonetim" asp-action="Kullanicilar"
-                       aria-current="@(bolum == "Yonetim" ? "page" : null)">Yönetim</a>
+                    <a asp-controller="Sarki" asp-action="Index" asp-route-id=""
+                       aria-current="@(yonetimde ? "page" : null)">Yönetim</a>
                 }
             </nav>
             <div class="hesap">
-                @if (User.Identity!.IsAuthenticated)
+                @if (User.Identity.IsAuthenticated)
                 {
                     <span>@User.Identity.Name</span>
                     <form asp-controller="Hesap" asp-action="Cikis" method="post">
@@ -53,5 +59,15 @@
         }
         @RenderBody()
     </main>
+
+    <dialog id="onay-penceresi" aria-labelledby="onay-sorusu">
+        <p id="onay-sorusu"></p>
+        <div class="islemler">
+            <button id="onay-hayir" class="dugme dugme-ikincil">Vazgeç</button>
+            <button id="onay-evet" class="dugme">Sil</button>
+        </div>
+    </dialog>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
 </html>
