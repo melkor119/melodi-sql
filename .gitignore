@@ -1,0 +1,10 @@
+# .NET derleme çıktıları
+bin/
+obj/
+
+# Yalnızca bu bilgisayarda kalacak belgeler
+docs/sunum.md
+docs/gelistirici-kilavuzu*
+
+# kontrol.sql çıktısı
+kontrol_sonuc.txt
