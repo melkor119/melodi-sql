@@ -35,7 +35,7 @@
                 @if (User.Identity.IsAuthenticated)
                 {
                     <span>@User.Identity.Name</span>
-                    <form asp-controller="Hesap" asp-action="Cikis" method="post">
+                    <form asp-controller="Hesap" asp-action="Cikis" method="post" data-tam-sayfa>
                         <button>Çıkış yap</button>
                     </form>
                 }
@@ -60,6 +60,11 @@
         @RenderBody()
     </main>
 
+    @if (User.Identity.IsAuthenticated)
+    {
+        <partial name="_Oynatici" />
+    }
+
     <dialog id="onay-penceresi" aria-labelledby="onay-sorusu">
         <p id="onay-sorusu"></p>
         <div class="islemler">
@@ -69,5 +74,10 @@
     </dialog>
 
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/gezinme.js" asp-append-version="true"></script>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <script src="~/js/oynatici.js" asp-append-version="true"></script>
+    }
 </body>
 </html>

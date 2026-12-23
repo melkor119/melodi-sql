@@ -1,0 +1,6 @@
+@model Sarki
+@* oynatici.js bu düğmedeki data-* bilgilerini okur *@
+<button type="button" class="cal" data-id="@Model.SarkiID" data-ad="@Model.SarkiAdi"
+        data-sanatci="@Model.SanatciAdi" data-dosya="@Model.DosyaYolu" aria-label="@Model.SarkiAdi: çal">
+    <svg class="ikon" aria-hidden="true"><use href="#ikon-cal" /></svg>
+</button>

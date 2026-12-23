@@ -86,6 +86,16 @@ public class SarkiDeposu
         return komut.ExecuteScalar() as string;
     }
 
+    // dinlenmeSayisi burada artırılmaz; onu trg_dinleme_sayac tetikleyicisi yapar.
+    public void DinlemeKaydet(int kullaniciID, int sarkiID)
+    {
+        using var komut = _db.CreateCommand(
+            "INSERT INTO DinlemeKaydi (kullaniciID, sarkiID) VALUES (@kullaniciID, @sarkiID)");
+        komut.Parameters.AddWithValue("kullaniciID", kullaniciID);
+        komut.Parameters.AddWithValue("sarkiID", sarkiID);
+        komut.ExecuteNonQuery();
+    }
+
     private static List<Sarki> HepsiniOku(NpgsqlCommand komut)
     {
         using var okuyucu = komut.ExecuteReader();

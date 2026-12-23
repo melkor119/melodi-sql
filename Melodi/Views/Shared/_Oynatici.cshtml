@@ -1,0 +1,32 @@
+<svg hidden>
+    <symbol id="ikon-cal" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></symbol>
+    <symbol id="ikon-duraklat" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" /></symbol>
+    <symbol id="ikon-onceki" viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z" /></symbol>
+    <symbol id="ikon-sonraki" viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4v16l11-8z" /></symbol>
+</svg>
+
+<section id="oynatici" class="oynatici" aria-label="Müzik çalar" hidden>
+    <audio id="ses" preload="metadata"></audio>
+    @Html.AntiForgeryToken()
+
+    <div class="oynatici-ic">
+        <div class="calan">
+            <span id="calan-ad" class="satir-adi"></span>
+            <span id="calan-sanatci"></span>
+        </div>
+        <div class="oynatici-dugmeler">
+            <button type="button" id="onceki" aria-label="Önceki şarkı"><svg class="ikon" aria-hidden="true"><use href="#ikon-onceki" /></svg></button>
+            <button type="button" id="cal-duraklat" aria-label="Çal"><svg class="ikon" aria-hidden="true"><use href="#ikon-cal" /></svg></button>
+            <button type="button" id="sonraki" aria-label="Sonraki şarkı"><svg class="ikon" aria-hidden="true"><use href="#ikon-sonraki" /></svg></button>
+        </div>
+        <div class="ilerleme">
+            <span id="gecen">0:00</span>
+            <input type="range" id="konum" min="0" max="0" value="0" step="1" aria-label="Şarkıdaki konum">
+            <span id="toplam">0:00</span>
+        </div>
+        <label class="ses-duzeyi">Ses
+            <input type="range" id="ses-duzeyi" min="0" max="1" value="1" step="0.05">
+        </label>
+    </div>
+    <p id="oynatici-mesaj" class="mesaj mesaj-hata" role="alert" hidden></p>
+</section>

@@ -5,6 +5,10 @@
 }
 
 <h1>Keşfet</h1>
+@if (!girisYapildi)
+{
+    <p>Şarkı dinlemek ve liste oluşturmak için <a asp-controller="Hesap" asp-action="Giris">giriş yapın</a>.</p>
+}
 
 <section aria-labelledby="tum-sarkilar">
     <div class="bolum-basi">
@@ -21,6 +25,10 @@
         <table class="liste">
             <thead>
                 <tr>
+                    @if (girisYapildi)
+                    {
+                        <th scope="col" class="cal-sutunu">Çal</th>
+                    }
                     <th scope="col">Şarkı</th>
                     <th scope="col" class="genis-ekran">Albüm</th>
                     <th scope="col" class="genis-ekran">Tür</th>
@@ -36,6 +44,10 @@
                 @foreach (var sarki in Model)
                 {
                     <tr>
+                        @if (girisYapildi)
+                        {
+                            <td class="cal-sutunu"><partial name="_CalDugmesi" model="sarki" /></td>
+                        }
                         <td>
                             <span class="satir-adi">@sarki.SarkiAdi</span>
                             <span class="soluk">@sarki.SanatciAdi</span>

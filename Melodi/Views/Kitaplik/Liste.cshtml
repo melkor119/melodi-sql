@@ -15,6 +15,7 @@ else
     <table class="liste">
         <thead>
             <tr>
+                <th scope="col" class="cal-sutunu">Çal</th>
                 <th scope="col">Şarkı</th>
                 <th scope="col" class="genis-ekran">Albüm</th>
                 <th scope="col" class="sayi">Süre</th>
@@ -25,6 +26,7 @@ else
             @foreach (var sarki in Model.Sarkilar)
             {
                 <tr>
+                    <td class="cal-sutunu"><partial name="_CalDugmesi" model="sarki" /></td>
                     <td>
                         <span class="satir-adi">@sarki.SarkiAdi</span>
                         <span class="soluk">@sarki.SanatciAdi</span>

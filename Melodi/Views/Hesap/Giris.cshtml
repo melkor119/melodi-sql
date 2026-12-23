@@ -5,7 +5,7 @@
 
 <h1>Giriş yap</h1>
 
-<form class="form" asp-action="Giris" asp-route-donus="@ViewData["Donus"]" method="post" novalidate>
+<form class="form" asp-action="Giris" asp-route-donus="@ViewData["Donus"]" method="post" novalidate data-tam-sayfa>
     <partial name="_FormHatasi" />
     <div class="alan">
         <label asp-for="KullaniciAdi">Kullanıcı adı</label>
