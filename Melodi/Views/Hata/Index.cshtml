@@ -1,0 +1,8 @@
+@model string
+@{
+    ViewData["Baslik"] = "Hata";
+}
+
+<h1>Bir sorun oluştu</h1>
+<p class="mesaj mesaj-hata" role="alert">@Model</p>
+<p><a asp-controller="Kesfet" asp-action="Index">Keşfet sayfasına dön</a></p>

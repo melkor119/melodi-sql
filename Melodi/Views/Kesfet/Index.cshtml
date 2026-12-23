@@ -1,0 +1,47 @@
+@model List<Sarki>
+@{
+    ViewData["Baslik"] = "Keşfet";
+}
+
+<h1>Keşfet</h1>
+
+<section aria-labelledby="tum-sarkilar">
+    <div class="bolum-basi">
+        <h2 id="tum-sarkilar">Tüm şarkılar</h2>
+        <p class="soluk">@Model.Count şarkı</p>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="bos-durum">Henüz şarkı yok.</p>
+    }
+    else
+    {
+        <table class="liste">
+            <thead>
+                <tr>
+                    <th scope="col">Şarkı</th>
+                    <th scope="col" class="genis-ekran">Albüm</th>
+                    <th scope="col" class="genis-ekran">Tür</th>
+                    <th scope="col" class="sayi genis-ekran">Dinlenme</th>
+                    <th scope="col" class="sayi">Süre</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sarki in Model)
+                {
+                    <tr>
+                        <td>
+                            <span class="sarki-adi">@sarki.SarkiAdi</span>
+                            <span class="soluk">@sarki.SanatciAdi</span>
+                        </td>
+                        <td class="genis-ekran">@sarki.AlbumAdi</td>
+                        <td class="genis-ekran">@(sarki.TurAdi ?? "–")</td>
+                        <td class="sayi genis-ekran">@sarki.DinlenmeSayisi.ToString("N0")</td>
+                        <td class="sayi">@sarki.SureMetni</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
