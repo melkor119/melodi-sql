@@ -1,0 +1,11 @@
+@model Sarki
+<div class="islemler">
+    <button type="button" class="simge-dugme begen" data-id="@Model.SarkiID" title="Beğen"
+            aria-label="@Model.SarkiAdi: beğen" aria-pressed="@(Model.Begenildi ? "true" : "false")">
+        <svg class="ikon" aria-hidden="true"><use href="#ikon-kalp" /></svg>
+    </button>
+    <a class="simge-dugme" asp-controller="Kitaplik" asp-action="ListeSec" asp-route-id="@Model.SarkiID"
+       title="Listeye ekle" aria-label="@Model.SarkiAdi: listeye ekle">
+        <svg class="ikon" aria-hidden="true"><use href="#ikon-arti" /></svg>
+    </a>
+</div>

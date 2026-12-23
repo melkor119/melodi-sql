@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using Melodi.Models;
 using Melodi.Veri;
 using Microsoft.AspNetCore.Authorization;
@@ -7,7 +6,7 @@ using Npgsql;
 
 namespace Melodi.Controllers;
 
-// Kullanıcının kendi çalma listeleri
+// Kullanıcının kendi çalma listeleri ve beğendiği şarkılar
 [Authorize]
 public class KitaplikController : Controller
 {
@@ -22,13 +21,34 @@ public class KitaplikController : Controller
         _sarkilar = sarkilar;
     }
 
-    // Kullanıcı numarası formdan değil, giriş çerezinden okunur.
-    private int KullaniciID => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+    private int KullaniciID => User.KullaniciID();
 
     [HttpGet]
     public IActionResult Index()
     {
-        return View(_listeler.Listele(KullaniciID));
+        return View(new KitaplikSayfasi
+        {
+            Listeler = _listeler.Listele(KullaniciID),
+            Begenilenler = _sarkilar.BegenilenSarkilar(KullaniciID)
+        });
+    }
+
+    // Kalp düğmesi (begeni.js) çağırır.
+    [HttpPost]
+    public IActionResult Begen(int sarkiID, bool begen)
+    {
+        try
+        {
+            if (begen)
+                _sarkilar.Begen(KullaniciID, sarkiID);
+            else
+                _sarkilar.BegeniyiKaldir(KullaniciID, sarkiID);
+        }
+        catch (PostgresException hata) when (hata.SqlState == PostgresErrorCodes.ForeignKeyViolation)
+        {
+            return NotFound();   // şarkı bu arada silinmiş
+        }
+        return NoContent();
     }
 
     [HttpGet]

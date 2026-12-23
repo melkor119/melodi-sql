@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using Melodi.Veri;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -20,10 +19,9 @@ public class DinlemeController : Controller
     [HttpPost]
     public IActionResult Ekle(int sarkiID)
     {
-        var kullaniciID = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         try
         {
-            _sarkilar.DinlemeKaydet(kullaniciID, sarkiID);
+            _sarkilar.DinlemeKaydet(User.KullaniciID(), sarkiID);
         }
         catch (PostgresException hata) when (hata.SqlState == PostgresErrorCodes.ForeignKeyViolation)
         {

@@ -1,4 +1,4 @@
-@model List<CalmaListesi>
+@model KitaplikSayfasi
 @{
     ViewData["Baslik"] = "Kitaplığım";
 }
@@ -11,7 +11,7 @@
         <a class="dugme" asp-action="Ekle">Yeni liste</a>
     </div>
 
-    @if (Model.Count == 0)
+    @if (Model.Listeler.Count == 0)
     {
         <p class="bos-durum">Henüz çalma listeniz yok. İlk listenizi “Yeni liste” ile oluşturun.</p>
     }
@@ -25,7 +25,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var liste in Model)
+                @foreach (var liste in Model.Listeler)
                 {
                     <tr>
                         <td>
@@ -42,6 +42,47 @@
                                 </form>
                             </div>
                         </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</section>
+
+<section aria-labelledby="begenilenler">
+    <div class="bolum-basi">
+        <h2 id="begenilenler">Beğendiğim şarkılar</h2>
+        <p class="soluk">@Model.Begenilenler.Count şarkı</p>
+    </div>
+
+    @if (Model.Begenilenler.Count == 0)
+    {
+        <p class="bos-durum">Henüz beğendiğiniz şarkı yok. <a asp-controller="Kesfet" asp-action="Index">Keşfet</a> sayfasında kalbe tıklayarak ekleyebilirsiniz.</p>
+    }
+    else
+    {
+        <table class="liste">
+            <thead>
+                <tr>
+                    <th scope="col" class="cal-sutunu">Çal</th>
+                    <th scope="col">Şarkı</th>
+                    <th scope="col" class="genis-ekran">Albüm</th>
+                    <th scope="col" class="sayi">Süre</th>
+                    <th scope="col" class="islem">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sarki in Model.Begenilenler)
+                {
+                    <tr>
+                        <td class="cal-sutunu"><partial name="_CalDugmesi" model="sarki" /></td>
+                        <td>
+                            <span class="satir-adi">@sarki.SarkiAdi</span>
+                            <span class="soluk">@sarki.SanatciAdi</span>
+                        </td>
+                        <td class="genis-ekran">@sarki.AlbumAdi</td>
+                        <td class="sayi">@sarki.SureMetni</td>
+                        <td><partial name="_SarkiIslemleri" model="sarki" /></td>
                     </tr>
                 }
             </tbody>

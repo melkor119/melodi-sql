@@ -246,6 +246,28 @@ dialog p { margin-bottom: var(--bosluk-5); }
 .cal:hover { background: var(--lacivert); color: var(--beyaz); }
 .cal-secili { border-color: var(--mercan); background: var(--mercan); color: var(--beyaz); }
 
+/* ---------- Kalp ve artı düğmeleri ---------- */
+.simge-dugme {
+    display: grid;
+    place-items: center;
+    width: var(--dokunma);
+    height: var(--dokunma);
+    border: 1px solid var(--kenarlik);
+    border-radius: 50%;
+    background: var(--beyaz);
+    color: var(--lacivert);
+    cursor: pointer;
+}
+.simge-dugme:hover { border-color: var(--lacivert); background: var(--zemin-alt); color: var(--lacivert); }
+.begen .ikon { fill: none; stroke: currentColor; stroke-width: 2; }
+.begen[aria-pressed="true"] { border-color: var(--mercan); color: var(--mercan); }
+.begen[aria-pressed="true"] .ikon { fill: currentColor; }
+
+/* ---------- Arama ---------- */
+.arama { display: flex; flex-wrap: wrap; align-items: end; gap: var(--bosluk-4); }
+.arama .alan { flex: 1 1 14rem; }
+.sira { width: var(--bosluk-6); color: var(--metin-soluk); font: 600 var(--yazi-h2) var(--baslik-yazisi); }
+
 /* ---------- Müzik çalar ---------- */
 .oynatici {
     position: fixed;

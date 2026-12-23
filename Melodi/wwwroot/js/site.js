@@ -28,3 +28,11 @@ document.addEventListener("change", function (olay) {
     mesaj.textContent = cokBuyuk ? "Dosya 20 MB'tan büyük olamaz." : "";
     if (cokBuyuk) girdi.value = "";
 });
+
+// Sayfayı değiştirmeden sunucuya POST gönderir (beğeni ve dinleme kaydı için).
+async function sunucuyaGonder(adres, alanlar) {
+    const veri = new URLSearchParams(alanlar);
+    veri.append("__RequestVerificationToken", document.querySelector("[name=__RequestVerificationToken]").value);
+    const yanit = await fetch(adres, { method: "POST", body: veri });
+    if (yanit.status !== 204) throw new Error("Beklenmeyen yanıt: " + yanit.status);
+}

@@ -12,6 +12,8 @@ public class Sarki
     public int? Sure { get; set; }              // saniye
     public string DosyaYolu { get; set; } = "";
     public int DinlenmeSayisi { get; set; }
+    public long HaftalikDinlenme { get; set; }  // yalnızca haftalık listede dolu
+    public bool Begenildi { get; set; }         // giriş yapan kullanıcı beğendi mi?
 
     // 235 saniye -> "3:55"
     public string SureMetni => Sure is int s ? $"{s / 60}:{s % 60:00}" : "–";

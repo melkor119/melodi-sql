@@ -46,6 +46,13 @@ document.addEventListener("submit", function (olay) {
 
     olay.preventDefault();
     const veri = new FormData(form);
+
+    // Arama formu GET kullanır: alanlar adrese yazılır.
+    if (form.method === "get") {
+        sayfaAc(form.action.split("?")[0] + "?" + new URLSearchParams(veri), {}, true).catch(baglantiHatasi);
+        return;
+    }
+
     const dugme = olay.submitter;
     if (dugme) dugme.disabled = true;   // çift tıklama iki kayıt oluşturmasın
 

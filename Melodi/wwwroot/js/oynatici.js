@@ -102,12 +102,8 @@ function sureYaz(saniye) {
 // ---------- Yardımcılar ----------
 
 async function dinlemeKaydet(sarkiID) {
-    const veri = new FormData();
-    veri.append("sarkiID", sarkiID);
-    veri.append("__RequestVerificationToken", oynatici.querySelector("[name=__RequestVerificationToken]").value);
     try {
-        const yanit = await fetch("/Dinleme/Ekle", { method: "POST", body: veri });
-        if (yanit.status !== 204) throw new Error();
+        await sunucuyaGonder("/Dinleme/Ekle", { sarkiID: sarkiID });
     } catch {
         mesajGoster("Şarkı çalıyor ama dinleme kaydedilemedi. Yeniden giriş yapmayı deneyin.");
     }

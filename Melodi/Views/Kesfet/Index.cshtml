@@ -1,4 +1,4 @@
-@model List<Sarki>
+@model KesfetSayfasi
 @{
     ViewData["Baslik"] = "Keşfet";
     var girisYapildi = User.Identity!.IsAuthenticated;
@@ -10,15 +10,88 @@
     <p>Şarkı dinlemek ve liste oluşturmak için <a asp-controller="Hesap" asp-action="Giris">giriş yapın</a>.</p>
 }
 
-<section aria-labelledby="tum-sarkilar">
-    <div class="bolum-basi">
-        <h2 id="tum-sarkilar">Tüm şarkılar</h2>
-        <p class="soluk">@Model.Count şarkı</p>
+<form class="arama" asp-action="Index" method="get" role="search">
+    <div class="alan">
+        <label for="arama">Şarkı veya sanatçı</label>
+        <input id="arama" name="arama" type="search" value="@Model.Arama" maxlength="50">
     </div>
+    <div class="alan">
+        <label for="tur">Tür</label>
+        <select id="tur" name="tur">
+            <option value="0">Bütün türler</option>
+            @foreach (var tur in Model.Turler)
+            {
+                <option value="@tur.TurID" selected="@(tur.TurID == Model.TurID)">@tur.TurAdi</option>
+            }
+        </select>
+    </div>
+    <button class="dugme">Ara</button>
+</form>
 
-    @if (Model.Count == 0)
+@if (!Model.FiltreVar)
+{
+    <section aria-labelledby="haftanin-sarkilari">
+        <div class="bolum-basi">
+            <h2 id="haftanin-sarkilari">Haftanın en çok dinlenenleri</h2>
+            <p class="soluk">Son 7 gün</p>
+        </div>
+
+        @if (Model.HaftaninSarkilari.Count == 0)
+        {
+            <p class="bos-durum">Son 7 günde hiç şarkı dinlenmedi.</p>
+        }
+        else
+        {
+            <table class="liste">
+                <thead>
+                    <tr>
+                        <th scope="col">Sıra</th>
+                        @if (girisYapildi)
+                        {
+                            <th scope="col" class="cal-sutunu">Çal</th>
+                        }
+                        <th scope="col">Şarkı</th>
+                        <th scope="col" class="sayi">Bu hafta</th>
+                        <th scope="col" class="sayi genis-ekran">Süre</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.HaftaninSarkilari.Count; i++)
+                    {
+                        var sarki = Model.HaftaninSarkilari[i];
+                        <tr>
+                            <td class="sira">@(i + 1)</td>
+                            @if (girisYapildi)
+                            {
+                                <td class="cal-sutunu"><partial name="_CalDugmesi" model="sarki" /></td>
+                            }
+                            <td>
+                                <span class="satir-adi">@sarki.SarkiAdi</span>
+                                <span class="soluk">@sarki.SanatciAdi</span>
+                            </td>
+                            <td class="sayi">@sarki.HaftalikDinlenme dinleme</td>
+                            <td class="sayi genis-ekran">@sarki.SureMetni</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+}
+
+<section aria-labelledby="sarkilar">
+    <div class="bolum-basi">
+        <h2 id="sarkilar">@(Model.FiltreVar ? "Arama sonuçları" : "Tüm şarkılar")</h2>
+        <p class="soluk">@Model.Sarkilar.Count şarkı</p>
+    </div>
+    @if (Model.FiltreVar)
     {
-        <p class="bos-durum">Henüz şarkı yok.</p>
+        <p><a asp-action="Index">Aramayı temizle</a></p>
+    }
+
+    @if (Model.Sarkilar.Count == 0)
+    {
+        <p class="bos-durum">@(Model.FiltreVar ? "Aramanıza uyan şarkı bulunamadı." : "Henüz şarkı yok.")</p>
     }
     else
     {
@@ -41,7 +114,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var sarki in Model)
+                @foreach (var sarki in Model.Sarkilar)
                 {
                     <tr>
                         @if (girisYapildi)
@@ -58,10 +131,7 @@
                         <td class="sayi">@sarki.SureMetni</td>
                         @if (girisYapildi)
                         {
-                            <td class="islem">
-                                <a class="dugme dugme-ikincil" asp-controller="Kitaplik" asp-action="ListeSec"
-                                   asp-route-id="@sarki.SarkiID" aria-label="@sarki.SarkiAdi: listeye ekle">Listeye ekle</a>
-                            </td>
+                            <td><partial name="_SarkiIslemleri" model="sarki" /></td>
                         }
                     </tr>
                 }
