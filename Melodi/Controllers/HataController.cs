@@ -6,6 +6,7 @@ namespace Melodi.Controllers;
 
 // Çökme sayfası yerine anlaşılır bir Türkçe mesaj gösterir.
 // Ayrıntılı hata, geliştirici için konsola yazılır.
+[IgnoreAntiforgeryToken]   // hatalı bir POST da bu sayfaya düşebilir
 public class HataController : Controller
 {
     [Route("/Hata/{kod:int?}")]
@@ -16,6 +17,10 @@ public class HataController : Controller
 
         if (hata != null && BaglantiHatasiMi(hata))
             mesaj = "Veritabanına bağlanılamadı. PostgreSQL'in çalıştığını ve veritabanı parolasının doğru olduğunu kontrol edin.";
+        else if (kod == 400)
+            mesaj = "Gönderilen form geçersiz. Sayfayı yenileyip tekrar deneyin.";
+        else if (kod == 403)
+            mesaj = "Bu sayfayı yalnızca yöneticiler açabilir.";
         else if (kod == 404)
             mesaj = "Aradığınız sayfa bulunamadı.";
         else

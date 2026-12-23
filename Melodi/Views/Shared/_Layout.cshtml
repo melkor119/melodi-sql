@@ -19,11 +19,38 @@
             <nav aria-label="Ana menü">
                 <a asp-controller="Kesfet" asp-action="Index"
                    aria-current="@(bolum == "Kesfet" ? "page" : null)">Keşfet</a>
+                @if (User.IsInRole("admin"))
+                {
+                    <a asp-controller="Yonetim" asp-action="Kullanicilar"
+                       aria-current="@(bolum == "Yonetim" ? "page" : null)">Yönetim</a>
+                }
             </nav>
+            <div class="hesap">
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <span>@User.Identity.Name</span>
+                    <form asp-controller="Hesap" asp-action="Cikis" method="post">
+                        <button>Çıkış yap</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Hesap" asp-action="Giris">Giriş yap</a>
+                    <a asp-controller="Hesap" asp-action="Kayit">Kayıt ol</a>
+                }
+            </div>
         </div>
     </header>
 
     <main id="icerik" tabindex="-1">
+        @if (TempData["Mesaj"] is string mesaj)
+        {
+            <p class="mesaj mesaj-basari" role="status">@mesaj</p>
+        }
+        @if (TempData["Hata"] is string hata)
+        {
+            <p class="mesaj mesaj-hata" role="alert">@hata</p>
+        }
         @RenderBody()
     </main>
 </body>

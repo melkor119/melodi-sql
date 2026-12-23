@@ -1,5 +1,8 @@
 using System.Globalization;
+using Melodi;
 using Melodi.Veri;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +15,22 @@ var baglanti = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConnec
 
 builder.Services.AddSingleton(NpgsqlDataSource.Create(baglanti));
 builder.Services.AddScoped<SarkiDeposu>();
-builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<KullaniciDeposu>();
+
+// Çerezle giriş
+builder.Services.AddScoped<OturumKontrolu>();
+builder.Services
+    .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(ayar =>
+    {
+        ayar.LoginPath = "/Hesap/Giris";
+        ayar.ReturnUrlParameter = "donus";
+        ayar.EventsType = typeof(OturumKontrolu);
+    });
+
+// Bütün POST formlarında CSRF belirteci aranır; başka bir site bizim adımıza form gönderemez.
+builder.Services.AddControllersWithViews(ayar =>
+    ayar.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
 // Sayılar ve tarihler Türkçe biçimde gösterilir.
 CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("tr-TR");
@@ -20,8 +38,11 @@ CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("tr-TR");
 var app = builder.Build();
 
 app.UseExceptionHandler("/Hata");                  // beklenmeyen hatalar
-app.UseStatusCodePagesWithReExecute("/Hata/{0}");  // 404 gibi durum kodları
+app.UseStatusCodePagesWithReExecute("/Hata/{0}");  // 403, 404 gibi durum kodları
 app.UseStaticFiles();                              // wwwroot klasörü
+
+app.UseAuthentication();                           // kim olduğunu belirler
+app.UseAuthorization();                            // yetkisi var mı bakar
 
 app.MapControllerRoute("varsayilan", "{controller=Kesfet}/{action=Index}/{id?}");
 

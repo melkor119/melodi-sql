@@ -12,6 +12,8 @@
     --cizgi: #d5dce8;      /* yalnızca süs çizgisi */
     --kenarlik: #748099;   /* form alanları */
     --hata-zemin: #fbeae7;
+    --basari-zemin: #e3f3f4;
+    --basari-metin: #084e56;
 
     --bosluk-1: 4px;
     --bosluk-2: 8px;
@@ -73,6 +75,7 @@ main:focus { outline: none; }
 /* ---------- Üst çubuk: altında çini bordürü ---------- */
 .ust-cubuk {
     background: var(--lacivert);
+    color: var(--beyaz);
     border-bottom: var(--bosluk-5) solid transparent;
     background-clip: padding-box;
     position: relative;
@@ -109,6 +112,20 @@ main:focus { outline: none; }
 .ust-cubuk nav a:hover,
 .ust-cubuk nav a[aria-current="page"] { border-bottom-color: var(--beyaz); }
 
+.hesap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--bosluk-2) var(--bosluk-4); margin-left: auto; }
+.hesap button {
+    min-height: var(--dokunma);
+    padding: 0 var(--bosluk-3);
+    border: 1px solid var(--beyaz);
+    border-radius: var(--kose);
+    background: transparent;
+    color: var(--beyaz);
+    font: inherit;
+    cursor: pointer;
+}
+.hesap button:hover { background: var(--beyaz); color: var(--lacivert); }
+.hesap button:focus-visible { outline-color: var(--beyaz); }
+
 /* ---------- Sayfa ---------- */
 main {
     max-width: var(--sayfa);
@@ -138,15 +155,52 @@ main > * + * { margin-top: var(--bosluk-6); }
 .liste td { padding: var(--bosluk-3) var(--bosluk-2); border-bottom: 1px solid var(--cizgi); }
 .liste tbody tr:hover { background: var(--zemin-alt); }
 .liste .sayi { text-align: right; font-variant-numeric: tabular-nums; }
-.sarki-adi { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.liste .islem { text-align: right; }
+.liste .soluk { overflow-wrap: anywhere; }
+.satir-adi { display: block; font-weight: 600; overflow-wrap: anywhere; }
 
 .bos-durum { padding: var(--bosluk-6); background: var(--zemin-alt); text-align: center; }
 
 /* ---------- Mesajlar ---------- */
 .mesaj { padding: var(--bosluk-4); border-radius: var(--kose); }
 .mesaj-hata { background: var(--hata-zemin); color: var(--mercan-koyu); }
+.mesaj-basari { background: var(--basari-zemin); color: var(--basari-metin); }
+
+/* ---------- Düğmeler: bir ana, bir ikincil biçim ---------- */
+.dugme {
+    min-height: var(--dokunma);
+    padding: 0 var(--bosluk-5);
+    border: 2px solid var(--mercan);
+    border-radius: var(--kose);
+    background: var(--mercan);
+    color: var(--beyaz);
+    font: 600 var(--yazi) var(--govde-yazisi);
+    white-space: nowrap;
+    cursor: pointer;
+}
+.dugme:hover { border-color: var(--mercan-koyu); background: var(--mercan-koyu); }
+.dugme-ikincil { border-color: var(--lacivert); background: var(--beyaz); color: var(--lacivert); }
+.dugme-ikincil:hover { border-color: var(--lacivert); background: var(--lacivert); color: var(--beyaz); }
+
+/* ---------- Formlar ---------- */
+.form { display: grid; gap: var(--bosluk-5); max-width: 26rem; }
+.alan { display: grid; gap: var(--bosluk-1); }
+.alan label { font-weight: 600; }
+.alan input {
+    width: 100%;
+    min-height: var(--dokunma);
+    padding: var(--bosluk-2) var(--bosluk-3);
+    border: 1px solid var(--kenarlik);
+    border-radius: var(--kose);
+    background: var(--beyaz);
+    color: var(--metin);
+    font: var(--yazi) var(--govde-yazisi);
+}
+.alan .input-validation-error { border: 2px solid var(--mercan); }
+.field-validation-error { color: var(--mercan-koyu); font-size: var(--yazi-kucuk); }
 
 /* ---------- Dar ekran ---------- */
 @media (max-width: 700px) {
     .genis-ekran { display: none; }
+    .dugme { padding: 0 var(--bosluk-3); }
 }

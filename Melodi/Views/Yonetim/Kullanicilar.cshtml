@@ -1,0 +1,44 @@
+@model List<Kullanici>
+@{
+    ViewData["Baslik"] = "Kullanıcılar";
+}
+
+<h1>Yönetim</h1>
+
+<section aria-labelledby="kullanicilar">
+    <div class="bolum-basi">
+        <h2 id="kullanicilar">Kullanıcılar</h2>
+        <p class="soluk">@Model.Count kullanıcı</p>
+    </div>
+
+    <table class="liste">
+        <thead>
+            <tr>
+                <th scope="col">Kullanıcı</th>
+                <th scope="col">Rol</th>
+                <th scope="col" class="islem">İşlem</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var kullanici in Model)
+            {
+                var yeniRol = kullanici.Rol == "admin" ? "uye" : "admin";
+                <tr>
+                    <td>
+                        <span class="satir-adi">@kullanici.KullaniciAdi</span>
+                        <span class="soluk">@kullanici.Eposta</span>
+                    </td>
+                    <td>@(kullanici.Rol == "admin" ? "Yönetici" : "Üye")</td>
+                    <td class="islem">
+                        <form asp-action="RolDegistir" asp-route-id="@kullanici.KullaniciID" method="post">
+                            <input type="hidden" name="rol" value="@yeniRol">
+                            <button class="dugme dugme-ikincil" aria-label="@kullanici.KullaniciAdi: @(yeniRol == "admin" ? "yönetici yap" : "üye yap")">
+                                @(yeniRol == "admin" ? "Yönetici yap" : "Üye yap")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
