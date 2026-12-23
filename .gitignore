@@ -11,3 +11,6 @@ kontrol_sonuc.txt
 
 # Yüklenen MP3 dosyaları (elle kopyalanır)
 Melodi/wwwroot/muzikler/*.mp3
+
+# Bir kez kullanılan test temizliği
+temizlik.sql
