@@ -5,6 +5,7 @@ obj/
 # Yalnızca bu bilgisayarda kalacak belgeler
 docs/sunum.md
 docs/gelistirici-kilavuzu*
+sunum/
 
 # kontrol.sql çıktısı
 kontrol_sonuc.txt
