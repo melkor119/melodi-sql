@@ -78,6 +78,29 @@ public class KullaniciDeposu
         return komut.ExecuteNonQuery() == 1;
     }
 
+    // Beğeniler ve dinleme kayıtları ON DELETE CASCADE ile kendiliğinden silinir.
+    // CalmaListesi'nde bu kural yoktur, bu yüzden listeler önce silinir.
+    // İki silme tek işlemdir (transaction): kullanıcı silinemezse listeleri de geri gelir.
+    // Son admin silinmek istenirse trg_son_admin tetikleyicisi hata verir.
+    public bool Sil(int kullaniciID)
+    {
+        using var baglanti = _db.OpenConnection();
+        using var islem = baglanti.BeginTransaction();
+
+        using var listeleriSil = new NpgsqlCommand(
+            "DELETE FROM CalmaListesi WHERE kullaniciID = @id", baglanti, islem);
+        listeleriSil.Parameters.AddWithValue("id", kullaniciID);
+        listeleriSil.ExecuteNonQuery();
+
+        using var kullaniciyiSil = new NpgsqlCommand(
+            "DELETE FROM Kullanici WHERE kullaniciID = @id", baglanti, islem);
+        kullaniciyiSil.Parameters.AddWithValue("id", kullaniciID);
+        var silindi = kullaniciyiSil.ExecuteNonQuery() == 1;
+
+        islem.Commit();   // buraya gelinmezse yapılanlar geri alınır
+        return silindi;
+    }
+
     private static Kullanici Oku(NpgsqlDataReader okuyucu)
     {
         return new Kullanici

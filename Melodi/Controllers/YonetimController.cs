@@ -42,4 +42,22 @@ public class YonetimController : Controller
         }
         return RedirectToAction(nameof(Kullanicilar));
     }
+
+    [HttpPost]
+    public IActionResult Sil(int id)
+    {
+        try
+        {
+            if (_kullanicilar.Sil(id))
+                TempData["Mesaj"] = "Kullanıcı silindi.";
+            else
+                TempData["Hata"] = "Kullanıcı bulunamadı.";
+        }
+        catch (PostgresException hata) when (hata.SqlState == PostgresErrorCodes.RaiseException)
+        {
+            // Son admin silinmek istendi: mesaj trg_son_admin tetikleyicisinden gelir.
+            TempData["Hata"] = hata.MessageText;
+        }
+        return RedirectToAction(nameof(Kullanicilar));
+    }
 }

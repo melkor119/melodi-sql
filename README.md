@@ -10,7 +10,7 @@ BMT-311 Veritabanı dersi için hazırlanmış, yerel bilgisayarda çalışan MP
 |---|---|
 | Ziyaretçi | Şarkıları listeler, arar, kayıt olur |
 | Üye (`uye`) | Şarkı dinler, beğenir, kendi çalma listelerini yönetir |
-| Yönetici (`admin`) | Üyenin yaptıklarına ek olarak şarkıları, türleri ve kullanıcı rollerini yönetir |
+| Yönetici (`admin`) | Üyenin yaptıklarına ek olarak şarkıları, türleri ve kullanıcıları (rol değiştirme, silme) yönetir |
 
 ## Başka bir bilgisayarda kurulum
 
@@ -154,7 +154,7 @@ Tasarım üçüncü normal formdadır (3NF); bilerek bırakılmış tek istisna 
 |---|---|
 | Aynı şarkıyı bir listeye iki kez eklemek | `ListeSarki` birincil anahtarı ve `sp_listeye_ekle` |
 | Başkasının listesini değiştirmek | `sp_listeye_ekle` ve `ListeDeposu.cs` sorgularındaki `kullaniciID` koşulu |
-| Son yöneticiyi üye yapmak | `trg_son_admin` |
+| Son yöneticiyi silmek veya üye yapmak | `trg_son_admin` |
 | Şarkısı olan bir türü silmek | `Sarki.turID` yabancı anahtarı |
 | Üyenin yönetim adresini açması | `[Authorize(Roles = "admin")]` |
 

@@ -30,13 +30,19 @@
                         <span class="soluk">@kullanici.Eposta</span>
                     </td>
                     <td>@(kullanici.Rol == "admin" ? "Yönetici" : "Üye")</td>
-                    <td class="islem">
-                        <form asp-action="RolDegistir" asp-route-id="@kullanici.KullaniciID" method="post">
-                            <input type="hidden" name="rol" value="@yeniRol">
-                            <button class="dugme dugme-ikincil" aria-label="@kullanici.KullaniciAdi: @(yeniRol == "admin" ? "yönetici yap" : "üye yap")">
-                                @(yeniRol == "admin" ? "Yönetici yap" : "Üye yap")
-                            </button>
-                        </form>
+                    <td>
+                        <div class="islemler">
+                            <form asp-action="RolDegistir" asp-route-id="@kullanici.KullaniciID" method="post">
+                                <input type="hidden" name="rol" value="@yeniRol">
+                                <button class="dugme dugme-ikincil" aria-label="@kullanici.KullaniciAdi: @(yeniRol == "admin" ? "yönetici yap" : "üye yap")">
+                                    @(yeniRol == "admin" ? "Yönetici yap" : "Üye yap")
+                                </button>
+                            </form>
+                            <form asp-action="Sil" asp-route-id="@kullanici.KullaniciID" method="post"
+                                  data-onay="“@kullanici.KullaniciAdi” hesabı; çalma listeleri, beğenileri ve dinleme kayıtlarıyla birlikte silinsin mi? Bu işlem geri alınamaz.">
+                                <button class="dugme dugme-ikincil" aria-label="@kullanici.KullaniciAdi: sil">Sil</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
             }
