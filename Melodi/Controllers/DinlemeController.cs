@@ -5,7 +5,7 @@ using Npgsql;
 
 namespace Melodi.Controllers;
 
-// Oynatıcı (oynatici.js) bir şarkı çalmaya başladığında burayı çağırır.
+// Oynatıcı (oynatici.js) bir şarkının üçte biri dinlenince burayı çağırır.
 [Authorize]
 public class DinlemeController : Controller
 {

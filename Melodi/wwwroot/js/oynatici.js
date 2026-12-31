@@ -57,16 +57,26 @@ document.getElementById("sonraki").addEventListener("click", () => sarkiyiBaslat
 
 // ---------- Ses olayları ----------
 
-// "playing" duraklatıp devam edince de oluşur; kaydedildi değişkeni ikinci kaydı önler.
-ses.addEventListener("playing", function () {
-    if (kaydedildi) return;
-    kaydedildi = true;
-    dinlemeKaydet(kuyruk[sira].id);
+// Şarkının üçte biri dinlenince bir kez kaydedilir. "timeupdate" çalarken sürekli oluşur.
+ses.addEventListener("timeupdate", function () {
+    if (!kaydedildi && dinlenenSure() >= ses.duration / 3) {
+        kaydedildi = true;
+        dinlemeKaydet(kuyruk[sira].id);
+    }
 });
+
+// ses.played gerçekten çalınan aralıkları tutar; ileri sarılarak atlanan yerler içinde yoktur.
+function dinlenenSure() {
+    let toplam = 0;
+    for (let i = 0; i < ses.played.length; i++)
+        toplam += ses.played.end(i) - ses.played.start(i);
+    return toplam;
+}
 
 ses.addEventListener("ended", function () {
     kaydedildi = false;   // aynı şarkı baştan çalınırsa yeni bir dinleme sayılır
     if (sira < kuyruk.length - 1) sarkiyiBaslat(sira + 1);
+    else ses.load();      // son şarkı: dosyayı başa alır ve dinlenen süreyi sıfırlar
 });
 
 ses.addEventListener("error", function () {
